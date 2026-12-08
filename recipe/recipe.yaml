@@ -2,7 +2,6 @@ schema_version: 1
 
 context:
   version: "0.14"
-  timestamp: "${{ now() | datetimeformat(format='%Y%m%d.%H.%M.%S', tz='Etc/UTC') }}"
 
 package:
   name: cf-autotick-bot-test-package
@@ -14,16 +13,10 @@ source:
 
 build:
   number: 0
+  script:
+    - echo true
   skip:
     - not win
-
-requirements:
-  host:
-    - python
-    - pip
-    - setuptools
-  run:
-    - python
 
 tests:
   - script:
